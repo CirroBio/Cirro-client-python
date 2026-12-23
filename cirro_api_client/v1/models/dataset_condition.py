@@ -15,7 +15,9 @@ T = TypeVar("T", bound="DatasetCondition")
 class DatasetCondition:
     """
     Attributes:
-        field (DatasetConditionField):
+        field (DatasetConditionField): The field a share condition matches on. Applies to datasets and sheets: TAG and
+            CREATED_BY match both, DATASET_ID and PROCESS_ID match datasets only, and SHEET_ID and NAMESPACE match sheets
+            only.
         value (str):
     """
 

@@ -15,6 +15,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.column_def import ColumnDef
     from ..models.entity import Entity
+    from ..models.named_item import NamedItem
     from ..models.raw_view_query_request import RawViewQueryRequest
     from ..models.structured_view_query_request import StructuredViewQueryRequest
     from ..models.tag import Tag
@@ -41,6 +42,8 @@ class SheetDetail:
         tags (list[Tag]):
         mapping_targets (list[Entity]): Targets with a saved column mapping from this sheet; the mappings themselves
             come from the mappings endpoints
+        originating_project_id (str | Unset): The originating project ID might be different if the sheet was shared from
+            another project.
         resource_arn (None | str | Unset): The S3 Tables ARN of the sheet's table.
         sheet_creation_mode (None | SheetCreationMode | Unset): How the sheet was initialized. SYSTEM for Cirro-managed
             sheets, including system views; null for user-created VIEW sheets.
@@ -54,6 +57,8 @@ class SheetDetail:
         staging_upload_path (str | Unset): S3 upload path for files to be ingested into this sheet.
         total_row_count (int | None | Unset): Stored row count, maintained on writes. Null for virtual views, whose rows
             are only counted at query time.
+        cached_file_path (None | str | Unset): S3 path of the sheet's cached Parquet file, in the originating project's
+            bucket. Null until a file is built; it can briefly lag the latest edits.
         schema_version_id (int | Unset): Current table schema version (starts at 0). Used for optimistic concurrency
             control. New tables can omit this, but updates should include this to prevent overwriting due to stale table
             schema metadata.
@@ -61,6 +66,7 @@ class SheetDetail:
             VIEW sheets; null on a TABLE sheet means the default of 1.
         max_snapshot_age_hours (int | None | Unset): Hours after which a snapshot can expire. Null for VIEW sheets; null
             on a TABLE sheet means the default of 1.
+        share (NamedItem | None | Unset):
     """
 
     id: str
@@ -76,6 +82,7 @@ class SheetDetail:
     updated_at: datetime.datetime
     tags: list[Tag]
     mapping_targets: list[Entity]
+    originating_project_id: str | Unset = UNSET
     resource_arn: None | str | Unset = UNSET
     sheet_creation_mode: None | SheetCreationMode | Unset = UNSET
     columns: list[ColumnDef] | None | Unset = UNSET
@@ -84,12 +91,15 @@ class SheetDetail:
     last_refreshed_at: datetime.datetime | None | Unset = UNSET
     staging_upload_path: str | Unset = UNSET
     total_row_count: int | None | Unset = UNSET
+    cached_file_path: None | str | Unset = UNSET
     schema_version_id: int | Unset = UNSET
     min_snapshots_to_keep: int | None | Unset = UNSET
     max_snapshot_age_hours: int | None | Unset = UNSET
+    share: NamedItem | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.named_item import NamedItem
         from ..models.raw_view_query_request import RawViewQueryRequest
         from ..models.structured_view_query_request import StructuredViewQueryRequest
 
@@ -124,6 +134,8 @@ class SheetDetail:
         for mapping_targets_item_data in self.mapping_targets:
             mapping_targets_item = mapping_targets_item_data.to_dict()
             mapping_targets.append(mapping_targets_item)
+
+        originating_project_id = self.originating_project_id
 
         resource_arn: None | str | Unset
         if isinstance(self.resource_arn, Unset):
@@ -179,6 +191,12 @@ class SheetDetail:
         else:
             total_row_count = self.total_row_count
 
+        cached_file_path: None | str | Unset
+        if isinstance(self.cached_file_path, Unset):
+            cached_file_path = UNSET
+        else:
+            cached_file_path = self.cached_file_path
+
         schema_version_id = self.schema_version_id
 
         min_snapshots_to_keep: int | None | Unset
@@ -192,6 +210,14 @@ class SheetDetail:
             max_snapshot_age_hours = UNSET
         else:
             max_snapshot_age_hours = self.max_snapshot_age_hours
+
+        share: dict[str, Any] | None | Unset
+        if isinstance(self.share, Unset):
+            share = UNSET
+        elif isinstance(self.share, NamedItem):
+            share = self.share.to_dict()
+        else:
+            share = self.share
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -212,6 +238,8 @@ class SheetDetail:
                 "mappingTargets": mapping_targets,
             }
         )
+        if originating_project_id is not UNSET:
+            field_dict["originatingProjectId"] = originating_project_id
         if resource_arn is not UNSET:
             field_dict["resourceArn"] = resource_arn
         if sheet_creation_mode is not UNSET:
@@ -228,12 +256,16 @@ class SheetDetail:
             field_dict["stagingUploadPath"] = staging_upload_path
         if total_row_count is not UNSET:
             field_dict["totalRowCount"] = total_row_count
+        if cached_file_path is not UNSET:
+            field_dict["cachedFilePath"] = cached_file_path
         if schema_version_id is not UNSET:
             field_dict["schemaVersionId"] = schema_version_id
         if min_snapshots_to_keep is not UNSET:
             field_dict["minSnapshotsToKeep"] = min_snapshots_to_keep
         if max_snapshot_age_hours is not UNSET:
             field_dict["maxSnapshotAgeHours"] = max_snapshot_age_hours
+        if share is not UNSET:
+            field_dict["share"] = share
 
         return field_dict
 
@@ -241,6 +273,7 @@ class SheetDetail:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.column_def import ColumnDef
         from ..models.entity import Entity
+        from ..models.named_item import NamedItem
         from ..models.raw_view_query_request import RawViewQueryRequest
         from ..models.structured_view_query_request import StructuredViewQueryRequest
         from ..models.tag import Tag
@@ -281,6 +314,8 @@ class SheetDetail:
             mapping_targets_item = Entity.from_dict(mapping_targets_item_data)
 
             mapping_targets.append(mapping_targets_item)
+
+        originating_project_id = d.pop("originatingProjectId", UNSET)
 
         def _parse_resource_arn(data: object) -> None | str | Unset:
             if data is None:
@@ -385,6 +420,15 @@ class SheetDetail:
 
         total_row_count = _parse_total_row_count(d.pop("totalRowCount", UNSET))
 
+        def _parse_cached_file_path(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cached_file_path = _parse_cached_file_path(d.pop("cachedFilePath", UNSET))
+
         schema_version_id = d.pop("schemaVersionId", UNSET)
 
         def _parse_min_snapshots_to_keep(data: object) -> int | None | Unset:
@@ -405,6 +449,23 @@ class SheetDetail:
 
         max_snapshot_age_hours = _parse_max_snapshot_age_hours(d.pop("maxSnapshotAgeHours", UNSET))
 
+        def _parse_share(data: object) -> NamedItem | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                share_type_1 = NamedItem.from_dict(data)
+
+                return share_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(NamedItem | None | Unset, data)
+
+        share = _parse_share(d.pop("share", UNSET))
+
         sheet_detail = cls(
             id=id,
             name=name,
@@ -419,6 +480,7 @@ class SheetDetail:
             updated_at=updated_at,
             tags=tags,
             mapping_targets=mapping_targets,
+            originating_project_id=originating_project_id,
             resource_arn=resource_arn,
             sheet_creation_mode=sheet_creation_mode,
             columns=columns,
@@ -427,9 +489,11 @@ class SheetDetail:
             last_refreshed_at=last_refreshed_at,
             staging_upload_path=staging_upload_path,
             total_row_count=total_row_count,
+            cached_file_path=cached_file_path,
             schema_version_id=schema_version_id,
             min_snapshots_to_keep=min_snapshots_to_keep,
             max_snapshot_age_hours=max_snapshot_age_hours,
+            share=share,
         )
 
         sheet_detail.additional_properties = d

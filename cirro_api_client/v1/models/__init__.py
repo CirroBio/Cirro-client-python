@@ -55,7 +55,6 @@ from .cost_component import CostComponent
 from .cost_response import CostResponse
 from .cost_source import CostSource
 from .create_project_access_request import CreateProjectAccessRequest
-from .create_reference_request import CreateReferenceRequest
 from .create_response import CreateResponse
 from .custom_pipeline_settings import CustomPipelineSettings
 from .custom_process_input import CustomProcessInput
@@ -207,6 +206,8 @@ from .requirement_fulfillment_input import RequirementFulfillmentInput
 from .requirement_input import RequirementInput
 from .row_insert import RowInsert
 from .row_insert_values import RowInsertValues
+from .row_key import RowKey
+from .row_key_values import RowKeyValues
 from .row_update import RowUpdate
 from .row_update_values import RowUpdateValues
 from .run_analysis_request import RunAnalysisRequest
@@ -226,6 +227,7 @@ from .sftp_credentials import SftpCredentials
 from .share import Share
 from .share_detail import ShareDetail
 from .share_input import ShareInput
+from .share_item_type import ShareItemType
 from .share_type import ShareType
 from .share_usage import ShareUsage
 from .shared_filesystem import SharedFilesystem
@@ -358,7 +360,6 @@ __all__ = (
     "CostResponse",
     "CostSource",
     "CreateProjectAccessRequest",
-    "CreateReferenceRequest",
     "CreateResponse",
     "CustomerType",
     "CustomPipelineSettings",
@@ -510,6 +511,8 @@ __all__ = (
     "RequirementInput",
     "RowInsert",
     "RowInsertValues",
+    "RowKey",
+    "RowKeyValues",
     "RowUpdate",
     "RowUpdateValues",
     "RunAnalysisRequest",
@@ -531,6 +534,7 @@ __all__ = (
     "SharedFilesystem",
     "SharedFilesystemInput",
     "ShareInput",
+    "ShareItemType",
     "ShareType",
     "ShareUsage",
     "SharingType",

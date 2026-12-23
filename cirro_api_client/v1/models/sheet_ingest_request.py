@@ -24,9 +24,10 @@ class SheetIngestRequest:
         file_def (FileDef):
         source_columns (list[SourceColumn] | None | Unset): List of file column to sheet column mapping. A mapping
             targeting a CIRRO_FILE or CIRRO_FOLDER column either sets datasetId (file values are relative paths within that
-            dataset) or omits it (file values are full Cirro URIs). A CIRRO_DATASET mapping either sets datasetId with no
-            fileColumn/index (every row gets that dataset's URI) or reads full Cirro URIs from a file column. If null,
-            requires the column headers to match the sheet column names.
+            dataset) or omits it (file values are full Cirro URIs, or s3://, gs://, az://, drs://, https://, ftp://, syn://,
+            or file:// URIs). A CIRRO_DATASET mapping either sets datasetId with no fileColumn/index (every row gets that
+            dataset's URI) or reads full Cirro URIs from a file column. If null, requires the column headers to match the
+            sheet column names.
         on_conflict (IngestConflictMode | None | Unset): How to handle rows colliding with a unique column: fail the job
             (default), skip them, or overwrite the stored rows. SKIP and OVERWRITE require the sheet to have a unique
             column. Default: IngestConflictMode.ERROR.

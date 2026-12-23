@@ -21,7 +21,8 @@ class CopyDatasetRequest:
     """
     Attributes:
         files (list[FileMapping]): Files and folders to copy into the new dataset, from one or more datasets (at most
-            40) or S3 buckets. To copy a whole dataset, give the folder cirro::<projectId>:dataset:<datasetId>/
+            512 from other projects) or S3 buckets. To copy a whole dataset, give the folder
+            cirro::<projectId>:dataset:<datasetId>/
         run_details_from (None | str | Unset): Cirro URI of a dataset to also copy the run details (params, reports,
             logs) from, cirro::<projectId>:dataset:<datasetId>. It must be one of the datasets files are copied from, and
             needs access to its project, not only through a share

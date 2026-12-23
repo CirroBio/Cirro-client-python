@@ -66,7 +66,8 @@ def sync_detailed(
 ) -> Response[list[Task]]:
     """Get execution tasks
 
-     Gets the tasks submitted by the workflow execution
+     Gets the tasks submitted by the workflow execution. While the execution is running, this list may be
+    incomplete if there are many jobs to check.
 
     Args:
         project_id (str):
@@ -105,7 +106,8 @@ def sync(
 ) -> list[Task] | None:
     """Get execution tasks
 
-     Gets the tasks submitted by the workflow execution
+     Gets the tasks submitted by the workflow execution. While the execution is running, this list may be
+    incomplete if there are many jobs to check.
 
     Args:
         project_id (str):
@@ -141,7 +143,8 @@ async def asyncio_detailed(
 ) -> Response[list[Task]]:
     """Get execution tasks
 
-     Gets the tasks submitted by the workflow execution
+     Gets the tasks submitted by the workflow execution. While the execution is running, this list may be
+    incomplete if there are many jobs to check.
 
     Args:
         project_id (str):
@@ -177,7 +180,8 @@ async def asyncio(
 ) -> list[Task] | None:
     """Get execution tasks
 
-     Gets the tasks submitted by the workflow execution
+     Gets the tasks submitted by the workflow execution. While the execution is running, this list may be
+    incomplete if there are many jobs to check.
 
     Args:
         project_id (str):

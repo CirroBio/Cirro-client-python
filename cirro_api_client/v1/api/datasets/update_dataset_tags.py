@@ -6,19 +6,34 @@ import httpx
 
 from ... import errors
 from ...client import Client
+from ...models.tag import Tag
 from ...types import Response
 
 
 def _get_kwargs(
     project_id: str,
+    dataset_id: str,
+    *,
+    body: list[Tag],
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
     _kwargs: dict[str, Any] = {
-        "method": "delete",
-        "url": "/projects/{project_id}/references".format(
+        "method": "put",
+        "url": "/projects/{project_id}/datasets/{dataset_id}:tags".format(
             project_id=quote(str(project_id), safe=""),
+            dataset_id=quote(str(dataset_id), safe=""),
         ),
     }
 
+    _kwargs["json"] = []
+    for body_item_data in body:
+        body_item = body_item_data.to_dict()
+        _kwargs["json"].append(body_item)
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -40,15 +55,19 @@ def _build_response(*, client: Client, response: httpx.Response) -> Response[Any
 
 def sync_detailed(
     project_id: str,
+    dataset_id: str,
     *,
     client: Client,
+    body: list[Tag],
 ) -> Response[Any]:
-    """Delete project reference
+    """Set dataset tags
 
-     Deletes a reference
+     Sets tags on a dataset, leaving other dataset fields unchanged
 
     Args:
         project_id (str):
+        dataset_id (str):
+        body (list[Tag]):
         client (Client): instance of the API client
 
     Raises:
@@ -61,6 +80,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         project_id=project_id,
+        dataset_id=dataset_id,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -73,15 +94,19 @@ def sync_detailed(
 
 async def asyncio_detailed(
     project_id: str,
+    dataset_id: str,
     *,
     client: Client,
+    body: list[Tag],
 ) -> Response[Any]:
-    """Delete project reference
+    """Set dataset tags
 
-     Deletes a reference
+     Sets tags on a dataset, leaving other dataset fields unchanged
 
     Args:
         project_id (str):
+        dataset_id (str):
+        body (list[Tag]):
         client (Client): instance of the API client
 
     Raises:
@@ -94,6 +119,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         project_id=project_id,
+        dataset_id=dataset_id,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(auth=client.get_auth(), **kwargs)

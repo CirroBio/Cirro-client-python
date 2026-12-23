@@ -49,7 +49,8 @@ class DatasetDetail:
         description (str | Unset): Dataset description
         originating_project_id (str | Unset): The originating project ID might be different if the dataset was shared
             from another project.
-        copied_from (list[DatasetCopyOrigin] | Unset): The datasets this dataset copied its files from, if it is a copy
+        copied_from (list[DatasetCopyOrigin] | Unset): The datasets this dataset copied its files from, empty if it is
+            not a copy
         compute_environment_type (EnvironmentType | None | Unset):
         share (NamedItem | None | Unset):
         total_size_bytes (int | None | Unset): Total size of dataset files (in bytes)

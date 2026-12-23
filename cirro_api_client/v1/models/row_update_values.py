@@ -14,7 +14,8 @@ class RowUpdateValues:
     """Column name and new value. Only the columns included here are updated; all other columns on the row are left
     unchanged. At least one entry is required. Cirro-typed columns hold Cirro URIs of the form
     cirro:<tenantId>:<projectId>:dataset:<datasetId>/<path> (scope segments may be empty; path relative to the dataset's
-    data directory). CIRRO_DATASET cells reference the dataset itself and have no path.
+    data directory). CIRRO_FILE and CIRRO_FOLDER cells may instead hold an s3://, gs://, az://, drs://, https://,
+    ftp://, syn://, or file:// URI. CIRRO_DATASET cells reference the dataset itself and have no path.
 
         Example:
             {'icd_code': 'G65', 'sample_file': 'cirro::1a1a...:dataset:d4f1.../results/sample1.fastq.gz'}

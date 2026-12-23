@@ -62,8 +62,10 @@ def sync_detailed(
 ) -> Response[SheetDataUpdateResponse]:
     """Delete sheet rows
 
-     Returns number of rows deleted. Deletes specific rows from a sheet by _row_id. The request body
-    lists the rowIds to delete.
+     Returns number of rows deleted. Deletes rows from a sheet by _row_id, or by key. The request body
+    gives rowIds, or columns and keys. By key, every row whose values in the key columns equal one of
+    the keys is deleted; every key holds exactly the request's key columns, and key values can't be
+    null.
 
     Args:
         project_id (str):
@@ -102,8 +104,10 @@ def sync(
 ) -> SheetDataUpdateResponse | None:
     """Delete sheet rows
 
-     Returns number of rows deleted. Deletes specific rows from a sheet by _row_id. The request body
-    lists the rowIds to delete.
+     Returns number of rows deleted. Deletes rows from a sheet by _row_id, or by key. The request body
+    gives rowIds, or columns and keys. By key, every row whose values in the key columns equal one of
+    the keys is deleted; every key holds exactly the request's key columns, and key values can't be
+    null.
 
     Args:
         project_id (str):
@@ -139,8 +143,10 @@ async def asyncio_detailed(
 ) -> Response[SheetDataUpdateResponse]:
     """Delete sheet rows
 
-     Returns number of rows deleted. Deletes specific rows from a sheet by _row_id. The request body
-    lists the rowIds to delete.
+     Returns number of rows deleted. Deletes rows from a sheet by _row_id, or by key. The request body
+    gives rowIds, or columns and keys. By key, every row whose values in the key columns equal one of
+    the keys is deleted; every key holds exactly the request's key columns, and key values can't be
+    null.
 
     Args:
         project_id (str):
@@ -176,8 +182,10 @@ async def asyncio(
 ) -> SheetDataUpdateResponse | None:
     """Delete sheet rows
 
-     Returns number of rows deleted. Deletes specific rows from a sheet by _row_id. The request body
-    lists the rowIds to delete.
+     Returns number of rows deleted. Deletes rows from a sheet by _row_id, or by key. The request body
+    gives rowIds, or columns and keys. By key, every row whose values in the key columns equal one of
+    the keys is deleted; every key holds exactly the request's key columns, and key values can't be
+    null.
 
     Args:
         project_id (str):

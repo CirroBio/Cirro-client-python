@@ -36,6 +36,8 @@ class ProjectSettings:
         max_gpuvcpu (int | Unset): vCPU service quota limit for GPU-enabled spot instances (pipelines) Default: 0.
         enable_dragen (bool | Unset): Enables the DRAGEN compute environment (pipelines) Default: False.
         dragen_ami (None | str | Unset): AMI ID for the DRAGEN compute environment, if enabled (pipelines)
+        enable_pipeline_bedrock (bool | None | Unset): Allows pipelines to invoke Amazon Bedrock models (pipelines)
+            Default: False.
         max_workspaces_vcpu (int | Unset): vCPU service quota limit for standard instances (workspaces) Default: 0.
         max_workspaces_gpuvcpu (int | Unset): vCPU service quota limit for GPU-enabled instances (workspaces) Default:
             0.
@@ -74,6 +76,7 @@ class ProjectSettings:
     max_gpuvcpu: int | Unset = 0
     enable_dragen: bool | Unset = False
     dragen_ami: None | str | Unset = UNSET
+    enable_pipeline_bedrock: bool | None | Unset = False
     max_workspaces_vcpu: int | Unset = 0
     max_workspaces_gpuvcpu: int | Unset = 0
     max_workspaces_per_user: int | Unset = 0
@@ -149,6 +152,12 @@ class ProjectSettings:
             dragen_ami = UNSET
         else:
             dragen_ami = self.dragen_ami
+
+        enable_pipeline_bedrock: bool | None | Unset
+        if isinstance(self.enable_pipeline_bedrock, Unset):
+            enable_pipeline_bedrock = UNSET
+        else:
+            enable_pipeline_bedrock = self.enable_pipeline_bedrock
 
         max_workspaces_vcpu = self.max_workspaces_vcpu
 
@@ -248,6 +257,8 @@ class ProjectSettings:
             field_dict["enableDragen"] = enable_dragen
         if dragen_ami is not UNSET:
             field_dict["dragenAmi"] = dragen_ami
+        if enable_pipeline_bedrock is not UNSET:
+            field_dict["enablePipelineBedrock"] = enable_pipeline_bedrock
         if max_workspaces_vcpu is not UNSET:
             field_dict["maxWorkspacesVCPU"] = max_workspaces_vcpu
         if max_workspaces_gpuvcpu is not UNSET:
@@ -363,6 +374,15 @@ class ProjectSettings:
 
         dragen_ami = _parse_dragen_ami(d.pop("dragenAmi", UNSET))
 
+        def _parse_enable_pipeline_bedrock(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        enable_pipeline_bedrock = _parse_enable_pipeline_bedrock(d.pop("enablePipelineBedrock", UNSET))
+
         max_workspaces_vcpu = d.pop("maxWorkspacesVCPU", UNSET)
 
         max_workspaces_gpuvcpu = d.pop("maxWorkspacesGPUVCPU", UNSET)
@@ -471,6 +491,7 @@ class ProjectSettings:
             max_gpuvcpu=max_gpuvcpu,
             enable_dragen=enable_dragen,
             dragen_ami=dragen_ami,
+            enable_pipeline_bedrock=enable_pipeline_bedrock,
             max_workspaces_vcpu=max_workspaces_vcpu,
             max_workspaces_gpuvcpu=max_workspaces_gpuvcpu,
             max_workspaces_per_user=max_workspaces_per_user,

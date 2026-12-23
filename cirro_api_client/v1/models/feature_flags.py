@@ -23,6 +23,7 @@ class FeatureFlags:
         machine_auth_enabled (bool):
         sheets_enabled (bool):
         ai_enabled (bool):
+        mcp_enabled (bool):
         shared_filesystems_enabled (bool):
         custom_workspace_roles_enabled (bool):
         orcid_integration_enabled (bool):
@@ -41,6 +42,7 @@ class FeatureFlags:
     machine_auth_enabled: bool
     sheets_enabled: bool
     ai_enabled: bool
+    mcp_enabled: bool
     shared_filesystems_enabled: bool
     custom_workspace_roles_enabled: bool
     orcid_integration_enabled: bool
@@ -70,6 +72,8 @@ class FeatureFlags:
 
         ai_enabled = self.ai_enabled
 
+        mcp_enabled = self.mcp_enabled
+
         shared_filesystems_enabled = self.shared_filesystems_enabled
 
         custom_workspace_roles_enabled = self.custom_workspace_roles_enabled
@@ -96,6 +100,7 @@ class FeatureFlags:
                 "machineAuthEnabled": machine_auth_enabled,
                 "sheetsEnabled": sheets_enabled,
                 "aiEnabled": ai_enabled,
+                "mcpEnabled": mcp_enabled,
                 "sharedFilesystemsEnabled": shared_filesystems_enabled,
                 "customWorkspaceRolesEnabled": custom_workspace_roles_enabled,
                 "orcidIntegrationEnabled": orcid_integration_enabled,
@@ -130,6 +135,8 @@ class FeatureFlags:
 
         ai_enabled = d.pop("aiEnabled")
 
+        mcp_enabled = d.pop("mcpEnabled")
+
         shared_filesystems_enabled = d.pop("sharedFilesystemsEnabled")
 
         custom_workspace_roles_enabled = d.pop("customWorkspaceRolesEnabled")
@@ -153,6 +160,7 @@ class FeatureFlags:
             machine_auth_enabled=machine_auth_enabled,
             sheets_enabled=sheets_enabled,
             ai_enabled=ai_enabled,
+            mcp_enabled=mcp_enabled,
             shared_filesystems_enabled=shared_filesystems_enabled,
             custom_workspace_roles_enabled=custom_workspace_roles_enabled,
             orcid_integration_enabled=orcid_integration_enabled,

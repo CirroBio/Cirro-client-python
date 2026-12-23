@@ -6,43 +6,40 @@ import httpx
 
 from ... import errors
 from ...client import Client
-from ...models.create_reference_request import CreateReferenceRequest
-from ...models.reference import Reference
+from ...models.sheet import Sheet
 from ...types import Response
 
 
 def _get_kwargs(
     project_id: str,
-    *,
-    body: CreateReferenceRequest,
+    share_id: str,
 ) -> dict[str, Any]:
-    headers: dict[str, Any] = {}
-
     _kwargs: dict[str, Any] = {
-        "method": "post",
-        "url": "/projects/{project_id}/references".format(
+        "method": "get",
+        "url": "/projects/{project_id}/shares/{share_id}/sheets".format(
             project_id=quote(str(project_id), safe=""),
+            share_id=quote(str(share_id), safe=""),
         ),
     }
 
-    _kwargs["json"] = body.to_dict()
-
-    headers["Content-Type"] = "application/json"
-
-    _kwargs["headers"] = headers
     return _kwargs
 
 
-def _parse_response(*, client: Client, response: httpx.Response) -> Reference | None:
+def _parse_response(*, client: Client, response: httpx.Response) -> list[Sheet] | None:
     if response.status_code == 200:
-        response_200 = Reference.from_dict(response.json())
+        response_200 = []
+        _response_200 = response.json()
+        for response_200_item_data in _response_200:
+            response_200_item = Sheet.from_dict(response_200_item_data)
+
+            response_200.append(response_200_item)
 
         return response_200
 
     errors.handle_error_response(response, client.raise_on_unexpected_status)
 
 
-def _build_response(*, client: Client, response: httpx.Response) -> Response[Reference]:
+def _build_response(*, client: Client, response: httpx.Response) -> Response[list[Sheet]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -53,17 +50,17 @@ def _build_response(*, client: Client, response: httpx.Response) -> Response[Ref
 
 def sync_detailed(
     project_id: str,
+    share_id: str,
     *,
     client: Client,
-    body: CreateReferenceRequest,
-) -> Response[Reference]:
-    """Create project reference
+) -> Response[list[Sheet]]:
+    """Get share sheets
 
-     Creates a reference
+     Get sheet listing for a share
 
     Args:
         project_id (str):
-        body (CreateReferenceRequest):
+        share_id (str):
         client (Client): instance of the API client
 
     Raises:
@@ -71,12 +68,12 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Reference]
+        Response[list[Sheet]]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        body=body,
+        share_id=share_id,
     )
 
     response = client.get_httpx_client().request(
@@ -89,17 +86,17 @@ def sync_detailed(
 
 def sync(
     project_id: str,
+    share_id: str,
     *,
     client: Client,
-    body: CreateReferenceRequest,
-) -> Reference | None:
-    """Create project reference
+) -> list[Sheet] | None:
+    """Get share sheets
 
-     Creates a reference
+     Get sheet listing for a share
 
     Args:
         project_id (str):
-        body (CreateReferenceRequest):
+        share_id (str):
         client (Client): instance of the API client
 
     Raises:
@@ -107,14 +104,14 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Reference
+        list[Sheet]
     """
 
     try:
         return sync_detailed(
             project_id=project_id,
+            share_id=share_id,
             client=client,
-            body=body,
         ).parsed
     except errors.NotFoundException:
         return None
@@ -122,17 +119,17 @@ def sync(
 
 async def asyncio_detailed(
     project_id: str,
+    share_id: str,
     *,
     client: Client,
-    body: CreateReferenceRequest,
-) -> Response[Reference]:
-    """Create project reference
+) -> Response[list[Sheet]]:
+    """Get share sheets
 
-     Creates a reference
+     Get sheet listing for a share
 
     Args:
         project_id (str):
-        body (CreateReferenceRequest):
+        share_id (str):
         client (Client): instance of the API client
 
     Raises:
@@ -140,12 +137,12 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Reference]
+        Response[list[Sheet]]
     """
 
     kwargs = _get_kwargs(
         project_id=project_id,
-        body=body,
+        share_id=share_id,
     )
 
     response = await client.get_async_httpx_client().request(auth=client.get_auth(), **kwargs)
@@ -155,17 +152,17 @@ async def asyncio_detailed(
 
 async def asyncio(
     project_id: str,
+    share_id: str,
     *,
     client: Client,
-    body: CreateReferenceRequest,
-) -> Reference | None:
-    """Create project reference
+) -> list[Sheet] | None:
+    """Get share sheets
 
-     Creates a reference
+     Get sheet listing for a share
 
     Args:
         project_id (str):
-        body (CreateReferenceRequest):
+        share_id (str):
         client (Client): instance of the API client
 
     Raises:
@@ -173,15 +170,15 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Reference
+        list[Sheet]
     """
 
     try:
         return (
             await asyncio_detailed(
                 project_id=project_id,
+                share_id=share_id,
                 client=client,
-                body=body,
             )
         ).parsed
     except errors.NotFoundException:

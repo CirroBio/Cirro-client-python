@@ -37,7 +37,7 @@ class CustomProcessInput:
             name)
         category (str | Unset): Category of the process Example: Microbial Analysis.
         documentation_url (None | str | Unset): Link to process documentation Example:
-            https://docs.cirro.bio/pipelines/catalog_targeted_sequencing/#crispr-screen-analysis.
+            https://cirro.bio/docs/analyze/catalog/targeted-sequencing/#crispr-screen-analysis.
         file_requirements_message (None | str | Unset): Description of the files to be uploaded (optional)
         pipeline_code (None | PipelineCode | Unset):
         maintainers (list[str] | None | Unset):

@@ -7,7 +7,9 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.share_item_type import ShareItemType
 from ..models.share_type import ShareType
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.dataset_condition import DatasetCondition
@@ -34,6 +36,7 @@ class ShareDetail:
         created_by (str):
         created_at (datetime.datetime):
         updated_at (datetime.datetime):
+        item_types (list[ShareItemType] | Unset): What the share's conditions select
     """
 
     id: str
@@ -49,6 +52,7 @@ class ShareDetail:
     created_by: str
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    item_types: list[ShareItemType] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -84,6 +88,13 @@ class ShareDetail:
 
         updated_at = self.updated_at.isoformat()
 
+        item_types: list[str] | Unset = UNSET
+        if not isinstance(self.item_types, Unset):
+            item_types = []
+            for item_types_item_data in self.item_types:
+                item_types_item = item_types_item_data.value
+                item_types.append(item_types_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -103,6 +114,8 @@ class ShareDetail:
                 "updatedAt": updated_at,
             }
         )
+        if item_types is not UNSET:
+            field_dict["itemTypes"] = item_types
 
         return field_dict
 
@@ -148,6 +161,15 @@ class ShareDetail:
 
         updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
+        _item_types = d.pop("itemTypes", UNSET)
+        item_types: list[ShareItemType] | Unset = UNSET
+        if _item_types is not UNSET:
+            item_types = []
+            for item_types_item_data in _item_types:
+                item_types_item = ShareItemType(item_types_item_data)
+
+                item_types.append(item_types_item)
+
         share_detail = cls(
             id=id,
             name=name,
@@ -162,6 +184,7 @@ class ShareDetail:
             created_by=created_by,
             created_at=created_at,
             updated_at=updated_at,
+            item_types=item_types,
         )
 
         share_detail.additional_properties = d

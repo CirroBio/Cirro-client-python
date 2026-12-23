@@ -20,7 +20,8 @@ class SourceColumn:
         index (int | None | Unset): 0-based file column position. Use this OR fileColumn, not both.
         dataset_id (None | str | Unset): Dataset the mapping references. Only allowed on Cirro-typed target columns: on
             CIRRO_FILE/CIRRO_FOLDER, source values are bare paths within that dataset; on CIRRO_DATASET, omit
-            fileColumn/index and every row gets that dataset's URI. When omitted, source values must be full Cirro URIs.
+            fileColumn/index and every row gets that dataset's URI. When omitted, source values must be full Cirro URIs;
+            CIRRO_FILE/CIRRO_FOLDER also take s3://, gs://, az://, drs://, https://, ftp://, syn://, or file:// URIs.
     """
 
     sheet_column: str

@@ -16,19 +16,15 @@ class Tag:
     """
     Attributes:
         value (str): The value of the tag
-        editable (bool | Unset): Whether the tag value is editable Default: True.
         key (None | str | Unset):
     """
 
     value: str
-    editable: bool | Unset = True
     key: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         value = self.value
-
-        editable = self.editable
 
         key: None | str | Unset
         if isinstance(self.key, Unset):
@@ -43,8 +39,6 @@ class Tag:
                 "value": value,
             }
         )
-        if editable is not UNSET:
-            field_dict["editable"] = editable
         if key is not UNSET:
             field_dict["key"] = key
 
@@ -54,8 +48,6 @@ class Tag:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         value = d.pop("value")
-
-        editable = d.pop("editable", UNSET)
 
         def _parse_key(data: object) -> None | str | Unset:
             if data is None:
@@ -68,7 +60,6 @@ class Tag:
 
         tag = cls(
             value=value,
-            editable=editable,
             key=key,
         )
 

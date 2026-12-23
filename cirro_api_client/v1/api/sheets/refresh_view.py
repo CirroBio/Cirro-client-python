@@ -6,6 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import Client
+from ...models.create_response import CreateResponse
 from ...types import Response
 
 
@@ -24,14 +25,16 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Client, response: httpx.Response) -> Any | None:
+def _parse_response(*, client: Client, response: httpx.Response) -> CreateResponse | None:
     if response.status_code == 202:
-        return None
+        response_202 = CreateResponse.from_dict(response.json())
+
+        return response_202
 
     errors.handle_error_response(response, client.raise_on_unexpected_status)
 
 
-def _build_response(*, client: Client, response: httpx.Response) -> Response[Any]:
+def _build_response(*, client: Client, response: httpx.Response) -> Response[CreateResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -45,10 +48,11 @@ def sync_detailed(
     sheet_id: str,
     *,
     client: Client,
-) -> Response[Any]:
+) -> Response[CreateResponse]:
     """Refresh view
 
-     Re-materializes a view from its source tables
+     Re-materializes a view from its source tables. Returns the ID of the refresh job, which the sheet's
+    jobs list reports on. A virtual view refreshes during the request and has no job, so its ID is null.
 
     Args:
         project_id (str):
@@ -60,7 +64,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[CreateResponse]
     """
 
     kwargs = _get_kwargs(
@@ -76,15 +80,16 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
+def sync(
     project_id: str,
     sheet_id: str,
     *,
     client: Client,
-) -> Response[Any]:
+) -> CreateResponse | None:
     """Refresh view
 
-     Re-materializes a view from its source tables
+     Re-materializes a view from its source tables. Returns the ID of the refresh job, which the sheet's
+    jobs list reports on. A virtual view refreshes during the request and has no job, so its ID is null.
 
     Args:
         project_id (str):
@@ -96,7 +101,41 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        CreateResponse
+    """
+
+    try:
+        return sync_detailed(
+            project_id=project_id,
+            sheet_id=sheet_id,
+            client=client,
+        ).parsed
+    except errors.NotFoundException:
+        return None
+
+
+async def asyncio_detailed(
+    project_id: str,
+    sheet_id: str,
+    *,
+    client: Client,
+) -> Response[CreateResponse]:
+    """Refresh view
+
+     Re-materializes a view from its source tables. Returns the ID of the refresh job, which the sheet's
+    jobs list reports on. A virtual view refreshes during the request and has no job, so its ID is null.
+
+    Args:
+        project_id (str):
+        sheet_id (str):
+        client (Client): instance of the API client
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[CreateResponse]
     """
 
     kwargs = _get_kwargs(
@@ -107,3 +146,39 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(auth=client.get_auth(), **kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    project_id: str,
+    sheet_id: str,
+    *,
+    client: Client,
+) -> CreateResponse | None:
+    """Refresh view
+
+     Re-materializes a view from its source tables. Returns the ID of the refresh job, which the sheet's
+    jobs list reports on. A virtual view refreshes during the request and has no job, so its ID is null.
+
+    Args:
+        project_id (str):
+        sheet_id (str):
+        client (Client): instance of the API client
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        CreateResponse
+    """
+
+    try:
+        return (
+            await asyncio_detailed(
+                project_id=project_id,
+                sheet_id=sheet_id,
+                client=client,
+            )
+        ).parsed
+    except errors.NotFoundException:
+        return None
